@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Extraction Result</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(8px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+      font-size: 40px;
+      font-weight: bold;
+      padding-left: 40px;
+    }
+
+    .navbar-links a {
+      color: #ffffff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+      padding-right: 40px;
+    }
+
+    .navbar-links a:hover {
+      color: #66b2ff;
+    }
+
+    .content {
+      max-width: 700px;
+      margin: 100px auto 50px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #002855;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .field-value {
+      color: #444;
+      margin-top: 4px;
+    }
+
+    .no-data {
+      color: #888;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">IFPS</div>
+    <div class="navbar-links">
+      <a href>Home Page</a>
+      <a href>About IFPS</a>
+      <a href="upload.html">Upload</a>
+      <a href=extraction.html>Extraction.html</a>
+      <a href>Profile Update</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <h2>Extracted Fields</h2>
+    <div id="fieldContainer" class="field-list"></div>
+  </div>
+
+  <!-- <script>
+    document.getElementById("uploadForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+  
+      const formData = new FormData();
+      formData.append("client", document.getElementById("client").value);
+      formData.append("formType", document.getElementById("formType").value);
+      formData.append("file", document.getElementById("file").files[0]);
+  
+      try {
+        const response = await fetch("http://127.0.0.1:8000/upload", {
+          method: "POST",
+          body: formData,
+        });
+  
+        if (!response.ok) throw new Error("Upload failed");
+  
+        const result = await response.json();
+        if (result.success) {
+          sessionStorage.setItem("extractedData", JSON.stringify(result.fields));
+          window.location.href = "extraction.html";
+        } else {
+          alert("Upload failed: " + result.error);
+        }
+      } catch (error) {
+        console.error("Error uploading:", error);
+        alert("An error occurred during upload.");
+      }
+    });
+  </script> -->
+  <script>
+    const fieldContainer = document.getElementById("fieldContainer");
+    const data = JSON.parse(sessionStorage.getItem("extractedData"));
+  
+    console.log("🧠 Loaded extractedData from sessionStorage:", data);
+  
+    if (data && Object.keys(data).length > 0) {
+      for (const [key, value] of Object.entries(data)) {
+        const fieldDiv = document.createElement("div");
+        fieldDiv.className = "field";
+        fieldDiv.innerHTML = `
+          <div class="field-label">${key}</div>
+          <div class="field-value">${value}</div>
+        `;
+        fieldContainer.appendChild(fieldDiv);
+      }
+    } else {
+      fieldContainer.innerHTML = "<div class='no-data'>No fields extracted.</div>";
+    }
+  </script>
+</body> 
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Extracted Data</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(8px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(0, 40, 85, 0.85);
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    nav .tabs a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav .tabs a:hover {
+      color: #a8d1ff;
+    }
+
+    .upload-box {
+      border: 2px dashed #ccc;
+      padding: 30px;
+      width: 500px;
+      text-align: left;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      margin-top: 80px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-box h2 {
+      color: #002b5c;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .upload-box h3 {
+      margin-top: 20px;
+      color: #003f87;
+    }
+
+    .upload-box p {
+      font-size: 14px;
+      color: #444;
+      margin: 6px 0;
+    }
+
+    .upload-box ul {
+      padding-left: 20px;
+    }
+
+    .upload-box li {
+      margin-bottom: 6px;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      z-index: 10;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar-brand {
+      font-size: 40px;
+      font-weight: bold;
+      padding-left: 40px;
+    }
+
+    .navbar-links a {
+      color: #ffffff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+      padding-right: 40px;
+    }
+
+    .navbar-links a:hover {
+      color: #a8d1ff;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">IFPS</div>
+    <div class="navbar-links">
+      <a href="login_page.html">Login</a>
+      <a href="register_page.html">Register</a>
+      <a href="upload.html">Upload</a>
+    </div>
+  </nav>
+
+  <div class="upload-box">
+    <h2>Extracted Form Data</h2>
+    <div id="extractedContent">
+    </div>
+  </div>
+
+  <script>
+    const extractedData = JSON.parse(sessionStorage.getItem("extractedData") || "{}");
+    const client = sessionStorage.getItem("client") || "N/A";
+    const formType = sessionStorage.getItem("formType") || "N/A";
+    const filename = sessionStorage.getItem("filename") || "N/A";
+
+    const contentDiv = document.getElementById("extractedContent");
+
+    const clientInfo = document.createElement("p");
+    clientInfo.innerHTML = `<strong>Client:</strong> ${client}`;
+
+    const formInfo = document.createElement("p");
+    formInfo.innerHTML = `<strong>Form Type:</strong> ${formType}`;
+
+    const fileInfo = document.createElement("p");
+    fileInfo.innerHTML = `<strong>Filename:</strong> ${filename}`;
+
+    const extractedFieldsHeader = document.createElement("h3");
+    extractedFieldsHeader.textContent = "Extracted Fields:";
+
+    const fieldsList = document.createElement("ul");
+    if (Object.keys(extractedData).length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "No fields extracted.";
+      fieldsList.appendChild(li);
+    } else {
+      for (const [key, value] of Object.entries(extractedData)) {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${key}:</strong> ${value}`;
+        fieldsList.appendChild(li);
+      }
+    }
+
+    contentDiv.appendChild(clientInfo);
+    contentDiv.appendChild(formInfo);
+    contentDiv.appendChild(fileInfo);
+    contentDiv.appendChild(extractedFieldsHeader);
+    contentDiv.appendChild(fieldsList);
+  </script>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Extraction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f5f5f5;
+    }
+    h2 {
+      color: #007bff;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      margin-top: 4px;
+      width: 300px;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      display: block;
+    }
+    .view-editable-button {
+      margin-top: 30px;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Extracted Form Data</h2>
+
+  <div class="field">
+    <label>Client:</label>
+    <div id="clientName"></div>
+  </div>
+
+  <div class="field">
+    <label>Form Type:</label>
+    <div id="formTypeDisplay"></div>
+  </div>
+
+  <hr/>
+
+  <h3>Basic Information</h3>
+  <div id="basicFields"></div>
+
+  <div id="formSpecificFields"></div>
+
+  <a href="editable.html">
+    <button class="view-editable-button">View Editable</button>
+  </a>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const result = JSON.parse(sessionStorage.getItem("extractedData") || "{}");
+
+      if (!result || !result.fields) {
+        document.body.innerHTML = "<p>No extracted data found.</p>";
+        return;
+      }
+
+      document.getElementById('clientName').textContent = result.client || "N/A";
+      document.getElementById('formTypeDisplay').textContent = result.formType || "N/A";
+
+      const basicFieldKeys = ["First Name", "Last Name", "Email", "Phone"];
+      const basicContainer = document.getElementById("basicFields");
+      const formSpecificContainer = document.getElementById('formSpecificFields');
+
+      const makeField = (label, value) => {
+        const div = document.createElement("div");
+        div.className = "field";
+
+        const lbl = document.createElement("label");
+        lbl.textContent = label + ":";
+        div.appendChild(lbl);
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value || "";
+        div.appendChild(input);
+
+        return div;
+      };
+
+      // Add basic fields
+      basicFieldKeys.forEach(key => {
+        const fieldDiv = makeField(key, result.fields[key]);
+        basicContainer.appendChild(fieldDiv);
+      });
+
+      const formSpecificFields = Object.entries(result.fields).filter(([key]) => !basicFieldKeys.includes(key));
+
+      if (formSpecificFields.length > 0) {
+        const header = document.createElement("h3");
+        header.textContent = "Form-Specific Information";
+        formSpecificContainer.appendChild(header);
+
+        formSpecificFields.forEach(([key, value]) => {
+          formSpecificContainer.appendChild(makeField(key, value));
+        });
+      }
+    });
+  </script>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Extraction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f5f5f5;
+    }
+    h2 {
+      color: #007bff;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      margin-top: 4px;
+      width: 300px;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      display: block;
+    }
+    .view-editable-button {
+      margin-top: 30px;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const result = JSON.parse(sessionStorage.getItem("extractedData") || "{}");
+
+    if (!result || !result.fields) {
+      document.body.innerHTML = "<p>No extracted data found.</p>";
+      return;
+    }
+
+    const container = document.createElement("div");
+    container.innerHTML = `
+      <h2>Extracted Data</h2>
+      <p><strong>Client:</strong> ${result.client}</p>
+      <p><strong>Form Type:</strong> ${result.formType}</p>
+      <p><strong>Filename:</strong> ${result.file_id || "N/A"}</p>
+      <hr />
+    `;
+
+    for (const [key, value] of Object.entries(result.fields)) {
+      const p = document.createElement("p");
+      p.textContent = `${key}: ${value}`;
+      container.appendChild(p);
+    }
+
+    document.body.appendChild(container);
+  });
+</script>
+<body>
+  <h2>Extracted Form Data</h2>
+
+  <div class="field">
+    <label>Client:</label>
+    <div id="clientName"></div>
+  </div>
+
+  <div class="field">
+    <label>Form Type:</label>
+    <div id="formTypeDisplay"></div>
+  </div>
+
+  <hr/>
+
+  <h3>Basic Information</h3>
+  <div class="field"><label>First Name:</label><input type="text" value="John" /></div>
+  <div class="field"><label>Last Name:</label><input type="text" value="Doe" /></div>
+  <div class="field"><label>Email:</label><input type="text" value="john.doe@example.com" /></div>
+  <div class="field"><label>Phone Number:</label><input type="text" value="+1-555-123-4567" /></div>
+
+  <div id="formSpecificFields"></div>
+
+  <a href="editable.html">
+    <button class="view-editable-button">View Editable</button>
+  </a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const client = params.get('client');
+    const form = params.get('form');
+
+    document.getElementById('clientName').textContent = client || "N/A";
+    document.getElementById('formTypeDisplay').textContent = form || "N/A";
+
+    const formFields = {
+      "Account Opening": [
+        { label: "Account Type", value: "Checking" },
+        { label: "Initial Deposit", value: "$500" }
+      ],
+      "Loan Application": [
+        { label: "Loan Amount", value: "$20,000" },
+        { label: "Term", value: "5 years" }
+      ],
+      "KYC Form": [
+        { label: "ID Type", value: "Passport" },
+        { label: "ID Number", value: "A12345678"}
+      ],
+      "Insurance Claim": [
+        { label: "Claim Number", value: "CLM890123" },
+        { label: "Incident Date", value: "2025-06-01" }
+      ]
+    };
+    const container = document.getElementById('formSpecificFields');
+    if (formFields[form]) {
+      const header = document.createElement('h3');
+      header.textContent = "Form-Specific Information";
+      container.appendChild(header);
+
+      formFields[form].forEach(field => {
+        const div = document.createElement('div');
+        div.className = 'field';
+
+        const label = document.createElement('label');
+        label.textContent = field.label + ":";
+        div.appendChild(label);
+
+        const input = document.createElement('input');
+        input.type = "text";
+        input.value = field.value;
+        div.appendChild(input);
+
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>  -->

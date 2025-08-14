@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(15, 35, 65, 0.6), rgba(15, 35, 65, 0.6)),
+            url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(15, 35, 65, 0.85); /* Deep navy */
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      position: fixed;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav h1 {
+      color: white;
+      font-size: 20px;
+      margin: 0;
+    }
+
+    nav a {
+      color: #d0e1ff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 320px;
+      margin-top: 120px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #0f2341;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      width: 100%;
+      background: #0f2341;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background: #143d70;
+    }
+
+    .register-link {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: #0f2341;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+    /* .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      z-index: 10;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar-brand {
+      font-size: 40px;
+      font-weight: bold;
+      padding-left: 40px;
+    }
+
+    .navbar-links a {
+      color: #ffffff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+      padding-right: 40px; */
+
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input id="username" name="username" type="text" placeholder="Username" required />
+      <input id="password" name="password" type="password" placeholder="Password" required />
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <a href="register_page.html" class="register-link">Don't Have an Account? Register</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+  
+      const username = form.elements[0].value;
+      const password = form.elements[1].value;
+  
+      try {
+        const response = await fetch('http://127.0.0.1:8000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+  
+        const result = await response.json();
+        if (result.success) {
+          window.location.href = 'upload.html';
+        } else {
+          alert('Invalid login credentials.');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to connect to server.');
+      }
+    });
+  </script>
+</body>
+</html>

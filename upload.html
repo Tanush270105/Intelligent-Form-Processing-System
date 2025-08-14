@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(8px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(0, 40, 85, 0.85);
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    nav .tabs a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav .tabs a:hover {
+      color: #a8d1ff;
+    }
+
+    .upload-box {
+      border: 2px dashed #ccc;
+      padding: 30px;
+      width: 340px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      margin-top: 80px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-box h2 {
+      color: #002b5c;
+    }
+
+    .upload-box p {
+      color: #333;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-box label {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 10px 20px;
+      background-color: #0057b8;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .upload-box label:hover {
+      background-color: #003f87;
+    }
+
+    select {
+      padding: 10px;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .next-btn {
+      background-color: #0057b8;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .next-btn:hover {
+      background-color: #003f87;
+    }
+
+    .next-btn:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #fileName {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #444;
+      font-style: italic;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      z-index: 10;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar-brand {
+      font-size: 40px;
+      font-weight: bold;
+      padding-left: 40px;
+    }
+
+    .navbar-links a {
+      color: #ffffff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+      padding-right: 40px;
+    }
+  </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">IFPS</div>
+        <div class="navbar-links">
+            <a href>Home Page</a>
+            <a href>About IFPS</a>
+            <a href="upload.html">Upload</a>
+            <a href="extraction.html">Extraction</a>
+            <a href> Profile Update</a>
+        </div>
+    </nav>
+  <div class="upload-box">
+    <h2>Upload your file</h2>
+    <p>Drop PDF or image here</p>
+    <div id="uploadError" style="color: red; font-size: 14px; margin-top: 10px;"></div>
+
+    <input type="file" id="fileInput"/>
+    <label for="fileInput">Browse files</label>
+    <div id="fileName" style="margin-top: 10px; font-size: 14px; color: #555;">
+      No file chosen
+    </div>
+
+    <select id="client" required>
+      <option value="">Select a client</option>
+      <option value="bank_of_america">Bank of America</option>
+      <option value="wells_fargo">Wells Fargo</option>
+      <option value="chase">Chase</option>
+      <option value="msu_fcu">MSU FCU</option>
+      <option value="goldman_sachs">Goldman Sachs</option>
+    </select>
+
+    <select id="formType" required>
+      <option value="">Select a form type</option>
+      <option value="Account Opening">Account Opening</option>
+      <option value="Loan Application">Loan Application</option>
+      <option value="KYC Form">KYC Form</option>
+      <option value="Insurance Claim">Insurance Claim</option>
+    </select>
+
+    <button class="next-btn" id="nextBtn" disabled>Upload</button>
+  </div>
+  
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const client = document.getElementById("client");
+    const formType = document.getElementById("formType");
+    const nextBtn = document.getElementById("nextBtn");
+    const fileNameDisplay = document.getElementById("fileName");
+  
+    function updateNextState() {
+      nextBtn.disabled = !(fileInput.files.length > 0 && client.value && formType.value);
+    }
+  
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      fileNameDisplay.textContent = file ? file.name : "No file chosen";
+      updateNextState();
+    });
+  
+    client.addEventListener("change", updateNextState);
+    formType.addEventListener("change", updateNextState);
+  
+    nextBtn.addEventListener("click", () => {
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      formData.append("client", client.value);
+      formData.append("formType", formType.value);
+  
+      fetch("http://127.0.0.1:8000/upload", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Upload failed");
+        return res.json();
+      })
+      .then(data => {
+        console.log("Upload success", data);
+        sessionStorage.setItem("extractedData", JSON.stringify(data.fields || {}));
+        sessionStorage.setItem("client", client.value);
+        sessionStorage.setItem("formType", formType.value);
+        sessionStorage.setItem("filename", fileInput.files[0].name);
+        window.location.href = "extraction.html";
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("Upload failed: " + error.message);
+      });
+    });
+  </script>
+</body>
+</html>
+  <!-- <script>
+    const fileInput = document.getElementById("fileInput");
+    const client = document.getElementById("client");
+    const formType = document.getElementById("formType");
+    const nextBtn = document.getElementById("nextBtn");
+    const fileNameDisplay = document.getElementById("fileName");
+
+    function updateNextState() {
+      nextBtn.disabled = !(fileInput.files.length > 0 && client.value && formType.value);
+    }
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      fileNameDisplay.textContent = file ? file.name : "No file chosen";
+      updateNextState();
+    });
+
+    client.addEventListener("change", updateNextState);
+    formType.addEventListener("change", updateNextState);
+
+    nextBtn.addEventListener("click", () => {
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      formData.append("client", client.value);
+      formData.append("formType", formType.value);
+
+      fetch("http://127.0.0.1:8000/upload", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Upload failed");
+        return res.json();
+      })
+      .then(data => {
+        console.log("Upload success", data);
+        sessionStorage.setItem("extractedData", JSON.stringify(data));
+        sessionStorage.setItem("client", client.value);
+        sessionStorage.setItem("formType", formType.value);
+        window.location.href = "extraction.html";
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("Upload failed: " + error.message);
+      });
+    });
+  </script> -->
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(8px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(0, 40, 85, 0.85);
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    nav .tabs a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav .tabs a:hover {
+      color: #a8d1ff;
+    }
+
+    .upload-box {
+      border: 2px dashed #ccc;
+      padding: 30px;
+      width: 340px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      margin-top: 80px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-box h2 {
+      color: #002b5c;
+    }
+
+    .upload-box p {
+      color: #333;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-box label {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 10px 20px;
+      background-color: #0057b8;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .upload-box label:hover {
+      background-color: #003f87;
+    }
+
+    select {
+      padding: 10px;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .next-btn {
+      background-color: #0057b8;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .next-btn:hover {
+      background-color: #003f87;
+    }
+
+    .next-btn:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #fileName {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #444;
+      font-style: italic;
+    }
+      .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      z-index: 10;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar-brand {
+      font-size: 40px;
+      font-weight: bold;
+      padding-left: 40px;
+    }
+
+    .navbar-links a {
+      color: #ffffff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+      padding-right: 40px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">IFPS</div>
+    <div class="navbar-links">
+        <a href="login_page.html">Login</a>
+        <a href="register_page.html">Register</a>
+        <a href="upload.html">Upload</a>
+    </div>
+  </nav>
+  <div class="upload-box">
+    <h2>Upload your file</h2>
+    <p>Drop PDF or image here</p>
+
+    <input type="file" id="fileInput"/>
+    <label for="fileInput">Browse files</label>
+    <div id="fileName" style="margin-top: 10px; font-size: 14px; color: #555;">
+      No file chosen
+    </div>
+
+    <select id="client" required>
+      <option value="">Select a client</option>
+      <option value="bank_of_america">Bank of America</option>
+      <option value="wells_fargo">Wells Fargo</option>
+      <option value="chase">Chase</option>
+      <option value="msu_fcu">MSU FCU</option>
+      <option value="goldman_sachs">Goldman Sachs</option>
+    </select>
+
+    <select id="formType" required>
+      <option value="">Select a form type</option>
+      <option value="Account Opening">Account Opening</option>
+      <option value="Loan Application">Loan Application</option>
+      <option value="KYC Form">KYC Form</option>
+      <option value="Insurance Claim">Insurance Claim</option>
+    </select>
+
+    <button class="next-btn" id="nextBtn" disabled>Upload</button>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const client = document.getElementById("client");
+    const formType = document.getElementById("formType");
+    const nextBtn = document.getElementById("nextBtn");
+    const fileNameDisplay = document.getElementById("fileName");
+  
+    function updateNextState() {
+      nextBtn.disabled = !(fileInput.files.length > 0 && client.value && formType.value);
+    }
+  
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      fileNameDisplay.textContent = file ? file.name : "No file chosen";
+      updateNextState();
+    });
+  
+    client.addEventListener("change", updateNextState);
+    formType.addEventListener("change", updateNextState);
+  
+    nextBtn.addEventListener("click", () => {
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      formData.append("client", client.value);
+      formData.append("formType", formType.value);
+      formData.append("uploader", "test_user"); 
+  
+      fetch("http://127.0.0.1:8000/upload", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Upload failed");
+        return res.json();
+      })
+      .then(data => {
+        console.log("Upload success", data);
+        alert("Upload successful!");
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("Uplaod failed:"+error)
+      });
+    });
+  </script>
+</body>
+</html> -->
